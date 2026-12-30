@@ -1,4 +1,4 @@
-const SHELL=["index.html","assets/index-CkYby-L7.css","assets/index-DsKmi9n7.js"], VERSION="5dfb7abf9f8f73f8";
+const SHELL=["index.html","assets/index-CuSY7vmB.css","assets/index-DWDmkbvJ.js"], VERSION="6f3961b4e888d753";
 // The build supplies SHELL and VERSION. Only static UI files enter Cache Storage.
 const scope = self.registration.scope;
 const prefix = "dd-shell:" + scope + ":";
@@ -12,6 +12,7 @@ self.addEventListener("install", (event) =>
           (path) => new Request(new URL(path, scope), { cache: "reload" }),
         ),
       );
+      await self.skipWaiting();
     })(),
   ),
 );
